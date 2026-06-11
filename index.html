@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blaine County Sheriff's Office | San Andreas</title>
+    <style>
+        /* Цветовая палитра BCSO */
+        :root {
+            --primary-color: #1b382b; /* Шерифский зеленый */
+            --secondary-color: #c9a054; /* Золотой акцент */
+            --light-bg: #f5f3ee; /* Светло-бежевый фон */
+            --dark-text: #2b3a32;
+            --white: #ffffff;
+            --danger: #b22222;
+            --border-color: #e0dbd3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Экстренная линия */
+        .emergency-bar {
+            background-color: var(--danger);
+            color: var(--white);
+            text-align: center;
+            padding: 6px 0;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Шапка сайта */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px;
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Логотип BCSO */
+        .badge-logo {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .title-area h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .title-area p {
+            margin: 5px 0 0 0;
+            color: var(--secondary-color);
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* Навигация */
+        nav {
+            background-color: #12261e;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            display: block;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            padding: 15px 25px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--secondary-color);
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        nav a.active {
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 12px;
+        }
+
+        /* Главный контейнер */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 30px;
+            min-height: 500px;
+        }
+
+        /* Логика переключения страниц */
+        .tab-content {
+            display: none;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 12px;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            margin-top: 25px;
+        }
+
+        /* Расширенная сетка подразделений */
+        .divisions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .div-card {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-left: 5px solid var(--secondary-color);
+            border-radius: 0 4px 4px 0;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .div-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .div-card ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        /* Сайдбар */
+        .sidebar-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary-color);
+            margin-bottom: 25px;
+        }
+
+        .sidebar-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 8px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .info-table td {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-table td:first-child {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Подвал */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .main-container { grid-template-columns: 1fr; }
+            .header-container { flex-direction: column; text-align: center; gap: 15px; }
+            nav ul { flex-direction: column; text-align: center; }
+            nav a { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emergency-bar">
+        ДЛЯ ЭКСТРЕННЫХ СЛУЧАЕВ ЗВОНИТЕ 911 — ДЕПАРТАМЕНТ ШЕРИФА ОКРУГА БЛЭЙН
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="bcso.png" alt="BCSO Badge" class="badge-logo">
+                <div class="title-area">
+                    <h1>Blaine County Sheriff's Office</h1>
+                    <p>Охрана правопорядка в Округе Блэйн, Сан-Андреас</p>
+                </div>
+            </div>
+            <div class="title-area" style="text-align: right;">
+                <p style="color: #fff; font-size: 0.9rem; font-weight: normal;">Центральная станция: Палето-Бэй, Палето-Бульвар</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a class="nav-link active" onclick="switchTab('home')">Главная</a></li>
+            <li><a class="nav-link" onclick="switchTab('about')">О департаменте</a></li>
+            <li><a class="nav-link" onclick="switchTab('divisions')">Подразделения</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        
+        <!-- Контент страниц -->
+        <main>
+            <!-- СТРАНИЦА: ГЛАВНАЯ -->
+            <div id="home" class="tab-content active">
+                <h2>Официальное обращение Шерифа</h2>
+                <p>Приветствую вас на официальном информационном ресурсе Департамента Шерифа округа Блэйн. Наша организация берет на себя полную ответственность за стабильность, безопасность и соблюдение конституционных прав граждан на всей суверенной территории округа.</p>
+                <p>Округ Блэйн — это уникальный регион, сочетающий в себе суровые климатические условия пустыни Гранд-Сенора, сложный горный ландшафт массива Чилиад и густые лесные зоны. Подобная география привлекает не только туристов, но и криминальные элементы, что накладывает на наших сотрудников особую ответственность. Мы не просто патрулируем улицы, мы выживаем и побеждаем вместе с этой землей.</p>
+                
+                <h3>Профессиональный долг и миссия</h3>
+                <p>Каждый помощник шерифа (Deputy Sheriff), заступающий на смену, руководствуется принципами прозрачности, жесткого соблюдения закона и оперативного реагирования. В условиях жесткого дефицита времени и значительной удаленности от крупных мегаполисов, автономность и хладнокровие наших офицеров являются ключевым гарантом общественной безопасности.</p>
+                
+                <h3>Взаимодействие с общественностью</h3>
+                <p>Мы твердо верим, что эффективная правоохранительная деятельность невозможна без доверия со стороны местного населения. BCSO активно сотрудничает с локальными общинами, фермерскими хозяйствами и малым бизнесом для предотвращения правонарушений на ранних стадиях. Ваша бдительность — наш главный союзник.</p>
+            </div>
+
+            <!-- СТРАНИЦА: О ДЕПАРТАМЕНТЕ -->
+            <div id="about" class="tab-content">
+                <h2>Юрисдикция и Специфика Регионов</h2>
+                <p>Офис шерифа округа Блэйн обладает неограниченной юрисдикцией в пределах административных границ округа. Ввиду оптимизации логистики и централизации управления, все оперативные силы и координационные центры базируются на **Центральной станции в Палето-Бэй**. Отсюда осуществляется стратегическое планирование и высылка патрулей во все ключевые точки региона:</p>
+                
+                <ul>
+                    <li><strong>Сектор Палето-Бэй и Палето-Форест:</strong> Северный оплот округа. Включает в себя густые хвойные леса, береговую линию и туристические маршруты у подножия горы Чилиад. Патрули здесь сфокусированы на безопасности лесных зон и скоростных трасс.</li>
+                    <li><strong>Сельскохозяйственный сектор Грейпсид:</strong> Индустриально-аграрный узел. Бескрайние фермерские угодья и склады требуют постоянного контроля со стороны патрулей для предотвращения краж имущества и незаконного оборота химикатов.</li>
+                    <li><strong>Пустынный сектор Сэнди-Шорс и Гранд-Сенора:</strong> Самый криминогенный и климатически сложный сектор. Высокие температуры, огромные открытые пространства пустыни и заброшенные промзоны требуют от офицеров повышенной бдительности и регулярного проведения скоординированных рейдов.</li>
+                </ul>
+                
+                <h3>Материально-техническое обеспечение (Флот BCSO)</h3>
+                <p>Для выполнения задач в условиях бездорожья и скоростных автострад, автопарк департамента укомплектован модифицированными полноприводными внедорожниками (Chevrolet Tahoe, Ford Expidition), перехватчиками (Ford CVPI, Dodge Charger) и специализированной техникой для транспортировки задержанных и преодоления водных преград в акватории моря Аламо.</p>
+
+                <h3>Взаимодействие с другими ведомствами</h3>
+                <p>BCSO поддерживает постоянную оперативную связь с Дорожным патрулем Сан-Андреас (SAHP) для координации действий на межгородских автомагистралях, а также с Федеральным Расследовательским Бюро (FIB) в рамках расследования трансграничных и организованных преступлений.</p>
+            </div>
+
+            <!-- СТРАНИЦА: ПОДРАЗДЕЛЕНИЯ -->
+            <div id="divisions" class="tab-content">
+                <h2>Специализированная структура департамента</h2>
+                <p>Для эффективного противодействия специфическим угрозам внутри Офиса Шерифа функционируют четыре высокоинтегрированных оперативных подразделения. Каждое из них укомплектовано подготовленными специалистами и снабжено передовым оборудованием.</p>
+                
+                <div class="divisions-grid">
+                    <div class="div-card">
+                        <h3>Patrol Division (Патрульный дивизион)</h3>
+                        <p>Фундаментальное подразделение BCSO, обеспечивающее круглосуточное присутствие закона на дорогах и в населенных пунктах округа.</p>
+                        <ul>
+                            <li>Реагирование на вызовы экстренной линии 911 и стабилизация ситуаций на местах.</li>
+                            <li>Контроль трафика, пресечение нарушений дорожного кодекса на ключевых шоссе (Great Ocean Highway, Route 68, Senora Freeway).</li>
+                            <li>Первичное документирование правонарушений и охрана мест преступлений до прибытия детективов.</li>
+                        </ul>
+                    </div>
+
+                    <div class="div-card">
+                        <h3>Special Enforcement Bureau (SEB)</h3>
+                        <p>Элитное тактическое подразделение (ранее реорганизованное из Ranger Division), предназначенное для проведения операций повышенного риска, штурмовых мероприятий и задержания особо опасных преступников.</p>
+                        <ul>
+                            <li>Работа по ордерам высокой степени риска, задержание вооруженных бандформирований и ликвидация укрепленных криминальных точек.</li>
+                            <li>Разрешение ситуаций с заложниками, забаррикадировавшимися подозреваемыми и активными стрелками.</li>
+                            <li>Использование тяжелой бронетехники (Lenco BearCat), баллистических щитов и автоматического вооружения армейского образца.</li>
+                        </ul>
+                    </div>
+
+                    <div class="div-card">
+                        <h3>K-9 Unit (Кинологическая служба)</h3>
+                        <p>Высокоэффективное подразделение, использующее специально обученных служебных собак для оперативно-розыскной деятельности.</p>
+                        <ul>
+                            <li>Обнаружение, локализация и изъятие наркотических веществ, прекурсоров и взрывчатых материалов.</li>
+                            <li>Поиск пропавших без вести туристов в горной местности и выслеживание скрывающихся преступников по горячим следам в пустыне.</li>
+                            <li>Оказание силовой поддержки патрульным офицерам при задержании агрессивных или пытающихся сбежать подозреваемых.</li>
+                        </ul>
+                    </div>
+
+                    <div class="div-card">
+                        <h3>Air Support Unit (Воздушная поддержка)</h3>
+                        <p>Подразделение авиации, обеспечивающее тактическое преимущество, наблюдение и координацию наземных сил с воздуха.</p>
+                        <ul>
+                            <li>Воздушное патрулирование, тепловизионное сканирование местности в ночное время и отслеживание угнанных транспортных средств.</li>
+                            <li>Сложные поисково-спасательные операции в труднодоступных ущельях горы Чилиад и каньона Ратон.</li>
+                            <li>Экстренная транспортировка раненых сотрудников или гражданских лиц в медицинские центры Лос-Сантоса.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="sidebar-box">
+                <h3>Общая информация</h3>
+                <table class="info-table">
+                    <tr>
+                        <td>Штаб-квартира:</td>
+                        <td>Paleto Bay Station</td>
+                    </tr>
+                    <tr>
+                        <td>Телефон (Горячая линия):</td>
+                        <td>911</td>
+                    </tr>
+                    <tr>
+                        <td>Телефон (Канцелярия):</td>
+                        <td>555-0199</td>
+                    </tr>
+                    <tr>
+                        <td>Юрисдикция:</td>
+                        <td>Blaine County</td>
+                    </tr>
+                    <tr>
+                        <td>Режим работы:</td>
+                        <td>Круглосуточно (24/7)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="sidebar-box">
+                <h3>Полезные ресурсы</h3>
+                <ul style="padding-left: 20px; margin: 0; font-size: 0.95rem;">
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Электронная приемная жалоб</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Проверка дорожных штрафов</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Запрос архивных протоколов</a></li>
+                    <li><a href="#" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Правила регистрации оружия</a></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2013-2026 Blaine County Sheriff's Office. All Rights Reserved.</p>
+        <p>Официальный веб-портал разработан исключительно в информационных целях для симуляции правоохранительных структур штата Сан-Андреас.</p>
+    </footer>
+
+    <!-- Скрипт переключения страниц -->
+    <script>
+        function switchTab(tabId) {
+            // Скрываем все страницы
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Убираем активный класс у ссылок меню
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+
+            // Показываем нужную страницу
+            document.getElementById(tabId).classList.add('active');
+
+            // Подсвечиваем нужный пункт в меню
+            event.target.classList.add('active');
+
+            // Плавный скролл к началу навигации на мобильных устройствах
+            window.scrollTo({ top: document.querySelector('nav').offsetTop, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
